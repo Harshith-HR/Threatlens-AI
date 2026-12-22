@@ -47,8 +47,12 @@ export async function GET(request: Request) {
     },
     nmap: cached.nmap,
     ai: {
-      configured: Boolean(process.env.OPENROUTER_API_KEY),
-      model: process.env.OPENROUTER_MODEL || "openrouter/auto",
+      configured: Boolean(
+        process.env.GEMINI_API_KEY || process.env.OPENROUTER_API_KEY,
+      ),
+      model: process.env.GEMINI_API_KEY
+        ? process.env.GEMINI_MODEL || "gemini-2.5-flash"
+        : process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free",
     },
     time: new Date().toISOString(),
   });
